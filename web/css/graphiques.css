@@ -1,0 +1,15 @@
+/* Lot 6 — Graphiques et détail d'alerte (Adam Verley). */
+.tuiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 12px 0 4px; }
+.tuile { background: var(--fond); border: 1px solid var(--bordure); border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+.tuile-titre { font-size: 12px; text-transform: uppercase; letter-spacing: .5px; color: var(--texte-doux); }
+.tuile strong { font-size: 18px; }
+.graphique { margin: 18px 0 0; }
+.graphique figcaption { font-weight: 600; margin-bottom: 6px; }
+.graphique-zone { position: relative; height: 220px; }
+.alertes-periode h3 { margin: 20px 0 8px; }
+.alerte-ligne { display: flex; align-items: baseline; gap: 10px; width: 100%; text-align: left; background: #fff; border: 1px solid var(--bordure); border-radius: 8px; padding: 9px 12px; margin-bottom: 6px; cursor: pointer; font: inherit; color: inherit; }
+.alerte-ligne:hover, .alerte-ligne:focus-visible { border-color: var(--alerte); }
+.detail-entete { font-size: 17px; margin: 0 0 4px; }
+.faits { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px 18px; margin: 14px 0; }
+.faits dt { font-size: 12px; text-transform: uppercase; letter-spacing: .5px; color: var(--texte-doux); }
+.faits dd { margin: 2px 0 0; font-weight: 600; }
