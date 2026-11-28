@@ -1,0 +1,63 @@
+{
+  "description": "Alertes que le moteur doit produire sur data/jeu_etalon.jsonl avec les seuils par défaut.",
+  "horloge_reference": "2026-11-20T10:30:01Z",
+  "lignes": 2084,
+  "observations_distinctes": 2059,
+  "aeronefs": 12,
+  "alertes": [
+    {
+      "rule_code": "R2",
+      "icao24": "e00007",
+      "triggered_at": "2026-11-20T10:01:01Z",
+      "observed_value": 1800.0
+    },
+    {
+      "rule_code": "R3",
+      "icao24": "e00008",
+      "triggered_at": "2026-11-20T10:10:10Z",
+      "observed_value": 40.0
+    },
+    {
+      "rule_code": "R4",
+      "icao24": "e00009",
+      "triggered_at": "2026-11-20T10:12:10Z",
+      "observed_value": 8.0
+    },
+    {
+      "rule_code": "R3",
+      "icao24": "e0000c",
+      "triggered_at": "2026-11-20T10:14:10Z",
+      "observed_value": 50.0
+    },
+    {
+      "rule_code": "R4",
+      "icao24": "e0000c",
+      "triggered_at": "2026-11-20T10:14:10Z",
+      "observed_value": 9.0
+    },
+    {
+      "rule_code": "R5",
+      "icao24": "e0000a",
+      "triggered_at": "2026-11-20T10:15:10Z",
+      "observed_value": 121.0
+    },
+    {
+      "rule_code": "R5",
+      "icao24": "e0000c",
+      "triggered_at": "2026-11-20T10:16:10Z",
+      "observed_value": 180.0
+    },
+    {
+      "rule_code": "R2",
+      "icao24": "e00005",
+      "triggered_at": "2026-11-20T10:21:00Z",
+      "observed_value": 601.0
+    },
+    {
+      "rule_code": "R1",
+      "icao24": "e00003",
+      "triggered_at": "2026-11-20T10:23:01Z",
+      "observed_value": 720.0
+    }
+  ]
+}
