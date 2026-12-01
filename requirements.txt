@@ -1,0 +1,2 @@
+# Socle de données (Lot 1). Les dépendances de l'API sont dans api/requirements.txt.
+psycopg[binary]==3.3.8
