@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AeroSafe — Supervision de l'espace aérien</title>
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/carte.css">
+  <link rel="stylesheet" href="css/graphiques.css">
+</head>
+<body>
+  <!-- Écran de connexion (F01) -->
+  <main id="vue-connexion" class="connexion" hidden>
+    <form id="formulaire-connexion" class="connexion-carte" autocomplete="on">
+      <h1><span class="logo">Aero<b>Safe</b></span></h1>
+      <p class="muted">Supervision de l'espace aérien. Connecte-toi pour continuer.</p>
+      <label for="identifiant">Identifiant</label>
+      <input id="identifiant" name="username" autocomplete="username" required maxlength="64">
+      <label for="mot-de-passe">Mot de passe</label>
+      <input id="mot-de-passe" name="password" type="password" autocomplete="current-password" required maxlength="128">
+      <p id="erreur-connexion" class="note note-attention" role="alert" hidden></p>
+      <button class="btn" type="submit">Se connecter</button>
+    </form>
+  </main>
+
+  <!-- Application -->
+  <div id="application" hidden>
+    <header class="bandeau">
+      <span class="logo">Aero<b>Safe</b></span>
+      <nav id="navigation" aria-label="Sections">
+        <button type="button" data-vue="exploration" class="onglet">Exploration</button>
+        <button type="button" data-vue="supervision" class="onglet" data-role="superviseur">Supervision</button>
+        <button type="button" data-vue="regles" class="onglet" data-role="superviseur">Règles</button>
+      </nav>
+      <div class="bandeau-droite">
+        <label class="sr-only" for="source">Source des données</label>
+        <select id="source" title="Source des données">
+          <option value="opensky">Données OpenSky</option>
+          <option value="synthetic">Jeu de démonstration</option>
+        </select>
+        <span id="etat-donnees" class="badge" role="status" title="">…</span>
+        <span id="profil" class="profil"></span>
+        <button id="deconnexion" type="button" class="btn btn-secondaire">Se déconnecter</button>
+      </div>
+    </header>
+
+    <main class="contenu">
+      <p id="message-global" class="note note-attention" role="alert" hidden></p>
+
+      <!-- Lot 5 : recherche, fiche, période · Lot 4 : carte · Lot 6 : courbes -->
+      <section id="vue-exploration" class="vue" hidden>
+        <div class="colonnes">
+          <section class="panneau" id="zone-recherche" aria-label="Recherche d'un aéronef"></section>
+          <section class="panneau" id="zone-fiche" aria-label="Aéronef sélectionné"></section>
+        </div>
+        <section class="panneau" id="zone-carte" aria-label="Carte"></section>
+        <section class="panneau" id="zone-graphiques" aria-label="Altitude et vitesse"></section>
+        <section class="panneau" id="zone-observations" aria-label="Observations"></section>
+      </section>
+
+      <section id="vue-supervision" class="vue" hidden>
+        <section class="panneau" id="zone-synthese" aria-label="Synthèse"></section>
+        <section class="panneau" id="zone-detail" aria-label="Détail d'une alerte" hidden></section>
+        <section class="panneau" id="zone-alertes" aria-label="Alertes"></section>
+      </section>
+
+      <section id="vue-regles" class="vue" hidden>
+        <section class="panneau" id="zone-regles" aria-label="Règles de détection"></section>
+      </section>
+    </main>
+    <footer class="pied muted">Toutes les heures sont en UTC. Une valeur absente est affichée « Non disponible », jamais 0.
+      Fond de carte © contributeurs OpenStreetMap. Données de vol : The OpenSky Network.</footer>
+  </div>
+
+  <noscript><p class="note note-attention">AeroSafe a besoin de JavaScript pour fonctionner.</p></noscript>
+  <!-- Bibliothèques servies depuis le dépôt : la démonstration fonctionne sans Internet. -->
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="vendor/chartjs/chart.umd.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

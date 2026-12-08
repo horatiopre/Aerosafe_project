@@ -1,7 +1,8 @@
 # AeroSafe : services du projet.
-#   docker compose up -d --wait db            lance la base
-#   docker compose run --rm outils aerosafe demo data/sample_observations.jsonl
-#   docker compose --profile collecte up -d   lance la collecte continue OpenSky
+#   docker compose up -d --build --wait       lance la base et l'application (http://localhost:8000)
+#   docker compose run --rm demo              charge le jeu de démonstration et calcule ses alertes
+#   docker compose --profile collecte up -d   lance en plus la collecte continue OpenSky
+#   docker compose run --rm outils <module> <arguments>   commande ponctuelle (aerosafe, regles, app.comptes)
 name: aerosafe
 
 x-python: &python
@@ -35,6 +36,32 @@ services:
       interval: 2s
       timeout: 5s
       retries: 30
+
+  # L'application : API sous /api, interface web sous /, documentation sous /api/docs.
+  api:
+    <<: *python
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      <<: *python-env
+      SECRET_KEY: ${SECRET_KEY:?Renseigner SECRET_KEY dans .env}
+      TOKEN_MINUTES: ${TOKEN_MINUTES:-60}
+      COMPTES_DEMO: ${COMPTES_DEMO:-false}
+    ports:
+      # Accessible uniquement depuis ce poste.
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  # Jeu de démonstration : 12 aéronefs fictifs qui déclenchent chacune des règles R1 à R5.
+  demo:
+    <<: *python
+    profiles: ["demo"]
+    entrypoint: ["sh", "-c"]
+    command: ["python -m aerosafe import data/jeu_etalon.jsonl && python -m regles evaluer --source synthetic"]
 
   # Commandes ponctuelles : docker compose run --rm outils <module> <arguments>
   outils:
